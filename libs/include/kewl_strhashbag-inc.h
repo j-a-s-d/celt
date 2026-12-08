@@ -13,7 +13,7 @@
 
 /*
     This is a simple hash bag for storing string tokens allowing duplicates.
-    Additionally tt also provides a stringify function.
+    Additionally it also provides a stringify function.
 */
 
 #ifndef KEWL_STRHASHBAG_ALIGNMENT

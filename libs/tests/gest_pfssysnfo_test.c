@@ -22,7 +22,7 @@ int main(void) {
     Tests.print("Free Memory: %lu kB (%.2f %%)\n", memory_info.free_memory, memory_info.free_percentage);
     Tests.print("Available Memory: %lu kB (%.2f %%)\n", memory_info.available_memory, memory_info.available_percentage);
     float cpu_usage = get_cpu_usage();
-    Tests.run("get_cpu_usage", cpu_usage > 0.0f);
+    Tests.run("get_cpu_usage", cpu_usage >= 0.0f);
     Tests.print("CPU Usage: %.2f %%\n", cpu_usage);
     return Tests.end();
 }

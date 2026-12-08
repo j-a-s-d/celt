@@ -531,6 +531,95 @@ static inline void test_datetime_utilities() {
     Tests.run("days_to_duration OK", streq(d2, "1y 2m 2w 5d"));
 }
 
+void show_namedptr(__unused kewl_namedptrs_dt* np, const char* name, void* pointer) {
+    Tests.print("This element is named: %s and points to: %p \n", name, pointer);
+}
+
+void show_namedptr_ref(__unused kewl_namedptrs_dt* np, const char* name, void* pointer, void* ref) {
+    Tests.print("This element is named: %s and points to: %p with ref: %p\n", name, pointer, ref);
+}
+
+void free_namedptr(__unused kewl_namedptrs_dt* np, const char* name, void* pointer) {
+    Tests.print("Freeing element named: %s at: %p \n", name, pointer);
+    free(pointer);
+}
+
+static inline void test_namedptrs() {
+    kewl_namedptrs_dt* np = kewl_namedptrs_make();
+    Tests.run("kewl_namedptrs_make", assigned(np));
+    Tests.run("kewl_namedptrs_has NO NULL", !kewl_namedptrs_has(np, NULL));
+    Tests.run("kewl_namedptrs_has test NO", !kewl_namedptrs_has(np, "test"));
+    Tests.run("kewl_namedptrs_remove NO NULL", !kewl_namedptrs_remove(np, NULL));
+    Tests.run("kewl_namedptrs_remove NO inexistent", !kewl_namedptrs_remove(np, "test"));
+    Tests.run("kewl_namedptrs_count 0", kewl_namedptrs_count(np) == 0);
+    Tests.run("kewl_namedptrs_count_pointers 0", kewl_namedptrs_count_pointers(np) == 0);
+    Tests.run("kewl_namedptrs_add test NULL", kewl_namedptrs_add(np, "test", NULL));
+    Tests.run("kewl_namedptrs_has_pointer test NO", !kewl_namedptrs_has_pointer(np, "test"));
+    Tests.run("kewl_namedptrs_get_pointer test NULL", kewl_namedptrs_get_pointer(np, "test") == NULL);
+    Tests.run("kewl_namedptrs_count 1", kewl_namedptrs_count(np) == 1);
+    Tests.run("kewl_namedptrs_count_pointers 0", kewl_namedptrs_count_pointers(np) == 0);
+    Tests.run("kewl_namedptrs_set_pointer inexistent NO", !kewl_namedptrs_set_pointer(np, "inexistent", &np));
+    Tests.run("kewl_namedptrs_set_pointer test &np", kewl_namedptrs_set_pointer(np, "test", &np));
+    Tests.run("kewl_namedptrs_has_pointer test YES", kewl_namedptrs_has_pointer(np, "test"));
+    Tests.run("kewl_namedptrs_get_pointer test &np", kewl_namedptrs_get_pointer(np, "test") == &np);
+    Tests.run("kewl_namedptrs_count_pointers 1", kewl_namedptrs_count_pointers(np) == 1);
+    Tests.run("kewl_namedptrs_count_references &np 1", kewl_namedptrs_count_references(np, &np) == 1);
+    Tests.run("kewl_namedptrs_remove YES", kewl_namedptrs_remove(np, "test"));
+    Tests.run("kewl_namedptrs_count 0", kewl_namedptrs_count(np) == 0);
+    Tests.run("kewl_namedptrs_count_pointers 0", kewl_namedptrs_count_pointers(np) == 0);
+    Tests.run("kewl_namedptrs_count_references &np 0", kewl_namedptrs_count_references(np, &np) == 0);
+    Tests.run("kewl_namedptrs_add test1 &np", kewl_namedptrs_add(np, "test1", &np));
+    Tests.run("kewl_namedptrs_add test2 &np", kewl_namedptrs_add(np, "test2", &np));
+    Tests.run("kewl_namedptrs_count_pointers 2", kewl_namedptrs_count_pointers(np) == 2);
+    Tests.run("kewl_namedptrs_null_pointers YES", kewl_namedptrs_null_pointers(np));
+    Tests.run("kewl_namedptrs_count_pointers 0", kewl_namedptrs_count_pointers(np) == 0);
+    STR_MALLOC(str1, 4);
+    STR_MALLOC(str2, 4);
+    strcpy(str1, "hey");
+    strcpy(str2, "bar");
+    Tests.run("kewl_namedptrs_has_pointer test1 NO", !kewl_namedptrs_has_pointer(np, "test1"));
+    Tests.run("kewl_namedptrs_set_pointer test1 &str1", kewl_namedptrs_set_pointer(np, "test1", &str1));
+    Tests.run("kewl_namedptrs_has_pointer test1 YES", kewl_namedptrs_has_pointer(np, "test1"));
+    Tests.run("kewl_namedptrs_has_pointer test2 NO", !kewl_namedptrs_has_pointer(np, "test2"));
+    Tests.run("kewl_namedptrs_set_pointer test2 &str2", kewl_namedptrs_set_pointer(np, "test2", &str2));
+    Tests.run("kewl_namedptrs_has_pointer test2 YES", kewl_namedptrs_has_pointer(np, "test2"));
+    Tests.run("kewl_namedptrs_count_pointers 2", kewl_namedptrs_count_pointers(np) == 2);
+    Tests.run("kewl_namedptrs_null_pointers YES", kewl_namedptrs_null_pointers(np));
+    Tests.run("kewl_namedptrs_count_pointers 0", kewl_namedptrs_count_pointers(np) == 0);
+    Tests.run("kewl_namedptrs_has_pointer test1 NO", !kewl_namedptrs_has_pointer(np, "test1"));
+    Tests.run("kewl_namedptrs_has_pointer test2 NO", !kewl_namedptrs_has_pointer(np, "test2"));
+    Tests.run("kewl_namedptrs_count 2", kewl_namedptrs_count(np) == 2);
+    STR_MALLOC(str3, 4);
+    strcpy(str3, "foo");
+    Tests.run("kewl_namedptrs_add test3 &str3", kewl_namedptrs_add(np, "test3", &str3));
+    Tests.run("kewl_namedptrs_count_pointers 1", kewl_namedptrs_count_pointers(np) == 1);
+    Tests.run("kewl_namedptrs_count 3", kewl_namedptrs_count(np) == 3);
+    Tests.run("kewl_namedptrs_remove YES", kewl_namedptrs_remove(np, "test3"));
+    free(str3);
+    Tests.run("kewl_namedptrs_count_pointers 0", kewl_namedptrs_count_pointers(np) == 0);
+    Tests.run("kewl_namedptrs_count 2", kewl_namedptrs_count(np) == 2);
+    STR_MALLOC(str4, 4);
+    strcpy(str4, "diz");
+    Tests.run("kewl_namedptrs_add test4 str4", kewl_namedptrs_add(np, "test4", str4));
+    void* str4ptr = kewl_namedptrs_get_pointer(np, "test4");
+    Tests.run("kewl_namedptrs_get_pointer test4 str4", str4ptr == (void*)str4 && streq(str4, str4ptr));
+    Tests.run("kewl_namedptrs_count_pointers 1", kewl_namedptrs_count_pointers(np) == 1);
+    Tests.run("kewl_namedptrs_count 3", kewl_namedptrs_count(np) == 3);
+    kewl_namedptrs_loop(np, show_namedptr);
+    kewl_namedptrs_loop_with_reference(np, show_namedptr_ref, np);
+    kewl_namedptrs_loop(np, free_namedptr); // it will free str4
+    kewl_namedptrs_clear(np);
+    Tests.run("kewl_namedptrs_count_pointers 0", kewl_namedptrs_count_pointers(np) == 0);
+    Tests.run("kewl_namedptrs_count 0", kewl_namedptrs_count(np) == 0);
+    char* nps = kewl_namedptrs_stringify_names(np, ';');
+    Tests.run("kewl_namedptrs_stringify_names", streq(nps, STRINGS_NOTHING));
+    free(nps);
+    kewl_namedptrs_destroy(np);
+    kewl_namedptrs_destroy(NULL);
+    free(str1);
+    free(str2);
+}
+
 static inline void test_strhashset() {
     kewl_strhashset_dt* hs = kewl_strhashset_make();
     Tests.run("kewl_strhashset_make", assigned(hs));
@@ -1780,6 +1869,10 @@ int main(void) {
 
         printf("--- PTRHOLDER ---\n");
         test_ptrholder();
+        printf("\n");
+        
+        printf("--- NAMEDPTRS ---\n");
+        test_namedptrs();
         printf("\n");
         
         printf("--- SAMPLEPROFILER ---\n");

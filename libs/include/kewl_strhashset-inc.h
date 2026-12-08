@@ -13,7 +13,7 @@
 
 /*
     This is a simple hash set for storing unique string tokens.
-    Additionally tt also provides a stringify function.
+    Additionally it also provides a stringify function.
 */
 
 #ifndef KEWL_STRHASHSET_ALIGNMENT

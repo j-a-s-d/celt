@@ -63,6 +63,10 @@ bool falsy(void);
 #include "kewl_ptrholder-inc.h"
 #endif
 
+#ifndef KEWL_DISABLE_NAMEDPTRS
+#include "kewl_namedptrs-inc.h"
+#endif
+
 #ifndef KEWL_DISABLE_SAMPLEPROFILER
 #include "kewl_sampleprofiler-inc.h"
 #endif

@@ -164,13 +164,13 @@ char* kewl_ptrholder_stringify(kewl_ptrholder_dt* const holder, char separator) 
 }
 
 void kewl_ptrholder_loop(kewl_ptrholder_dt* const holder, kewl_ptr_item_callback_fn cb) {
-    if (assigned(holder))
+    if (both_assigned(holder, cb))
         for (size_t i = 0; i < holder->size; i++)
             cb(holder, holder->data[i]);
 }
 
 void kewl_ptrholder_loop_with_reference(kewl_ptrholder_dt* const holder, kewl_ptr_item_with_reference_callback_fn cb, void* ref) {
-    if (assigned(holder))
+    if (both_assigned(holder, cb))
         for (size_t i = 0; i < holder->size; i++)
             cb(holder, holder->data[i], ref);
 }

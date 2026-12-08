@@ -41,6 +41,9 @@ None of this programs use any of the CeLT libraries, just in case you want this 
 
 ### HISTORY
 
+* 07-dec-2026 -- *20261207L*
+	- [KeWL] added `kewl_namedptrs_dt`
+	- other minor adjustments
 * 15-nov-2026 -- *20261115L*
 	- [KeWL] added `file_exists_in_nested_directories`
 * 27-oct-2026 -- *20261027L*
